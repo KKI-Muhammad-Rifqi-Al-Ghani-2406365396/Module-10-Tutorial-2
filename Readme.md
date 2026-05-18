@@ -56,6 +56,14 @@ client now connects to the server using the WebSocket protocol on port 8080.
 
 Both sides needs to use the same port, if both ports are different connection will fail.
 
+### 2.3
+
+![Commit2.3](Screenshot%202026-05-19%20045138.png)
+![Commit2.3](Screenshot%202026-05-19%20045153.png)
+![Commit2.3](Screenshot%202026-05-19%20045206.png)
 
 
+By Implementing addr:SocketAddr,
+
+in `server.rs` we add addr into the formatting message of addr inside the handle_connection.
 

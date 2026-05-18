@@ -21,7 +21,8 @@ async fn handle_connection(
                     Some(Ok(message)) => {
                         if let Some(text) = message.as_text() {
                             println!("From client {addr:?}: {text}");
-                            let _ = bcast_tx.send(text.to_string());
+                            let formatted_msg = format!("{addr}: {text}");
+                            let _ = bcast_tx.send(formatted_msg);
                         }
                     }
 
