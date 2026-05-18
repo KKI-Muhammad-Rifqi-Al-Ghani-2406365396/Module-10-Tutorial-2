@@ -32,3 +32,30 @@ cargo run --bin client
 ```
 
 You can run `cargo run --bin client` multiple times to simulate multiple connected clients.
+
+
+### 2.2
+
+changed the WebSocket port from `2000` to `8080`.
+
+The server was modified in `server.rs`:
+
+ ```rust
+ let listener = TcpListener::bind("127.0.0.1:8080").await?;
+ println!("Listening on port 8080");
+ ```
+
+The clinet was modified in `client.rs`:
+ ```rust
+ClientBuilder::from_uri(Uri::from_static("ws://127.0.0.1:8080"))
+.connect()
+.await?;
+ ```
+
+client now connects to the server using the WebSocket protocol on port 8080.
+
+Both sides needs to use the same port, if both ports are different connection will fail.
+
+
+
+
